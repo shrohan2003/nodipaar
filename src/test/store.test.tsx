@@ -35,6 +35,15 @@ describe('store', () => {
     expect(screen.getByText('1 piece')).toBeInTheDocument()
   })
 
+  it('keeps the focus on a filter after arriving through the menu', async () => {
+    const user = userEvent.setup()
+    open('/about')
+    await user.click(screen.getAllByRole('link', { name: 'Women' })[0]!)
+    const box = screen.getByRole('checkbox', { name: 'Hide sold-out pieces' })
+    await user.click(box)
+    expect(box).toHaveFocus()
+  })
+
   it('shows the template message instead of placing an order', async () => {
     const user = userEvent.setup()
     const request = vi.spyOn(globalThis, 'fetch')
