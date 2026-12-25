@@ -4,6 +4,7 @@ import { PORTFOLIO } from '../data/site'
 import { bag, countItems, wishlist } from '../lib/bag'
 import { pageMeta } from '../meta'
 import { Logo } from './Logo'
+import { ModeButton } from './ModeButton'
 
 const links = [
   ['/shop?dept=Women', 'Women'],
@@ -77,6 +78,7 @@ export function Layout() {
           ))}
         </nav>
         <div className="header__tools">
+          <ModeButton />
           <button type="button" aria-expanded={panel === 'search'} onClick={() => toggle('search')}>Search</button>
           <Link to="/wishlist" className="hide-small">Saved{saved > 0 && <b>{saved}</b>}</Link>
           <Link to="/bag" aria-label={`Bag, ${items} ${items === 1 ? 'item' : 'items'}`}>Bag{items > 0 && <b key={items}>{items}</b>}</Link>

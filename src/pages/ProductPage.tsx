@@ -40,7 +40,7 @@ function Details({ product }: { product: Product }) {
   return (
     <>
       <div className="product">
-        <div className={`gallery gallery--${Math.min(colour.photos.length, 4)}`} key={colour.id}>
+        <div className={`gallery gallery--${Math.min(colour.photos.length, 4)}`} key={colour.id} role="group" aria-label="Photos" tabIndex={0}>
           {colour.photos.map((name, i) => (
             <Photo key={name} name={name} priority={i === 0} sizes="(min-width: 900px) 58vw, 100vw" alt={i === 0 ? `${product.name} in ${colour.name}` : `${product.name} in ${colour.name}, view ${i + 1}`} />
           ))}

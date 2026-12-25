@@ -20,6 +20,7 @@ Nodipaar is a concept project, not a real shop. Checkout works from start to fin
 - Size guide in centimetres or inches that suggests a size from one measurement
 - Wishlist and bag saved in the browser and kept in step across open tabs
 - Lookbook with the pieces listed beside each photo
+- Night mode by default, with a day mode one click away in the header. The choice is saved and applied before the page is drawn
 
 ## Main decisions
 
@@ -31,7 +32,7 @@ Nodipaar is a concept project, not a real shop. Checkout works from start to fin
 
 **Saved data is not trusted.** Whatever is in localStorage is checked on load. Products that no longer exist or have sold out are dropped, and quantities are cut to the stock.
 
-**The hero has no visible photo edge.** The page background continues the colour of the wall in the photo, so the picture blends into the layout at any width.
+**The hero has no visible photo edge.** The page background continues the colour of the wall in the photo, so the picture blends into the layout at any width. At night one layer darkens the photo and the background together, which keeps the edge invisible.
 
 ## Structure
 

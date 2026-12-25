@@ -15,13 +15,7 @@
 }
 
 :root {
-  --ink: #221729;
-  --soft: #5f5566;
-  --line: #d9d5dc;
-  --paper: #ffffff;
-  --mist: #eef0f1;
-  --wall: #f6dad5;
-  --rani: #b3124f;
+  --dusk: #221729;
   --sun: #ffe62e;
   --paar: 16px;
   --gutter: clamp(16px, 3.4vw, 56px);
@@ -29,8 +23,64 @@
   --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='32'%3E%3Cpath fill='%23b3124f' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23ffe62e' d='m8 3 5 6-5 6-5-6z'/%3E%3Cpath fill='%23b3124f' d='m8 6 2.5 3L8 12 5.500 9z'/%3E%3Cpath fill='%23fff' d='M2 18h3v2H2zm4.500 0h3v2h-3zM11 18h3v2h-3zM2 28h3v2H2zm4.500 0h3v2h-3zM11 28h3v2h-3z'/%3E%3Cpath fill='%23ffe62e' d='M0 23h16v2H0z'/%3E%3C/svg%3E");
 }
 
+/* Night is the default. The river bank after dark: aubergine, with the same pink and yellow. */
+[data-mode='night'] {
+  color-scheme: dark;
+  --ink: #f8eff4;
+  --soft: #c3b4ca;
+  --line: #43354d;
+  --paper: #1a1120;
+  --mist: #291c31;
+  --sheen: #35263e;
+  --wall: #3d2342;
+  --rani: #ff7ba6;
+  --edge: #85748f;
+  --field: #241829;
+  --fill: #f6dad5;
+  --on-fill: #221729;
+  --fill-hover: #ffe62e;
+  --on-hover: #221729;
+  --chip: rgb(26 17 32 / .82);
+  --picked: #46391a;
+  --error: #ffa39b;
+  --footer: #110a16;
+  --headline: #ffe62e;
+  --off: #a897b1;
+  --strike: #6d5d77;
+  --sky: linear-gradient(#5b3a5e, #5b3a5d);
+  --photo: brightness(.9);
+  --photo-wide: brightness(.76);
+}
+[data-mode='day'] {
+  color-scheme: light;
+  --ink: #221729;
+  --soft: #5f5566;
+  --line: #d9d5dc;
+  --paper: #ffffff;
+  --mist: #eef0f1;
+  --sheen: #fafafa;
+  --wall: #f6dad5;
+  --rani: #b3124f;
+  --edge: #8b8292;
+  --field: #ffffff;
+  --fill: #221729;
+  --on-fill: #ffffff;
+  --fill-hover: #b3124f;
+  --on-hover: #ffffff;
+  --chip: rgb(255 255 255 / .88);
+  --picked: #fff8c4;
+  --error: #b00d1a;
+  --footer: #221729;
+  --headline: #b3124f;
+  --off: #766c7d;
+  --strike: #a79fac;
+  --sky: linear-gradient(#f7dbd6, #f6d9d4);
+  --photo: none;
+  --photo-wide: none;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
 body {
   margin: 0;
   background: var(--paper);
@@ -56,17 +106,17 @@ h2 { font-size: clamp(1.55rem, 2.8vw, 2.5rem); }
 :focus-visible { outline: 3px solid var(--rani); outline-offset: 3px; }
 main:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--ink); color: #fff; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--fill); color: var(--on-fill); }
 .skip:focus { top: 12px; }
 
 .button {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 50px; padding: 11px 24px 9px;
-  background: var(--ink); color: #fff; font-weight: 560; font-stretch: 112%; text-decoration: none; text-align: center;
+  background: var(--fill); color: var(--on-fill); font-weight: 560; font-stretch: 112%; text-decoration: none; text-align: center;
   transition: background .2s, color .2s;
 }
-.button:hover { background: var(--rani); }
-.button:disabled { background: var(--mist); color: var(--soft); }
+.button:hover { background: var(--fill-hover); color: var(--on-hover); }
+.button:disabled, .button:disabled:hover { background: var(--mist); color: var(--soft); }
 .button--wide { width: 100%; }
 .link { display: inline-block; padding: 6px 0; font-weight: 520; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--rani); }
 .link:hover { color: var(--rani); }
@@ -74,16 +124,16 @@ main:focus { outline: none; }
 .field { display: block; margin-bottom: 18px; }
 .field > span, .field > label { display: block; margin-bottom: 5px; font-weight: 520; }
 .field input, .field textarea, .sort select {
-  width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #8b8292; border-radius: 0; background: #fff;
+  width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 0; background: var(--field);
 }
-.field input[aria-invalid='true'], .field textarea[aria-invalid='true'] { border: 2px solid #c1121f; }
-.field em, .is-error { color: #b00d1a; font-style: normal; font-weight: 520; }
+.field input[aria-invalid='true'], .field textarea[aria-invalid='true'] { border: 2px solid var(--error); }
+.field em, .is-error { color: var(--error); font-style: normal; font-weight: 520; }
 .field em { display: block; margin-top: 5px; }
 
 .segment { display: inline-flex; flex-wrap: wrap; }
-.segment button { min-height: 44px; padding: 8px 16px 6px; border: 1px solid #8b8292; margin-left: -1px; }
+.segment button { min-height: 44px; padding: 8px 16px 6px; border: 1px solid var(--edge); margin-left: -1px; }
 .segment button:first-child { margin-left: 0; }
-.segment button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.segment button[aria-pressed='true'] { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
 
 .page { padding: clamp(28px, 5vw, 72px) var(--gutter) clamp(56px, 8vw, 120px); min-height: 62vh; }
 .page > h1 { margin-bottom: 26px; }
@@ -92,11 +142,11 @@ main:focus { outline: none; }
 .empty p { margin: 10px 0 22px; color: var(--soft); }
 .page.empty { padding-inline: var(--gutter); max-width: none; }
 
-.skeleton i { display: block; height: 130px; margin-bottom: 16px; max-width: 760px; background: linear-gradient(90deg, var(--mist) 30%, #fafafa 50%, var(--mist) 70%) 0 / 300% 100%; animation: sheen 1.4s infinite linear; }
+.skeleton i { display: block; height: 130px; margin-bottom: 16px; max-width: 760px; background: linear-gradient(90deg, var(--mist) 30%, var(--sheen) 50%, var(--mist) 70%) 0 / 300% 100%; animation: sheen 1.4s infinite linear; }
 @keyframes sheen { from { background-position: 100% 0; } to { background-position: -50% 0; } }
 
-.dialog { width: min(620px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; color: inherit; }
-.dialog::backdrop { background: rgb(34 23 41 / .62); }
+.dialog { width: min(620px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+.dialog::backdrop { background: rgb(17 10 22 / .72); }
 .dialog[open] { animation: rise .28s cubic-bezier(.2, .8, .2, 1); }
 .dialog__body { padding: clamp(22px, 4vw, 40px); }
 .dialog__close { float: right; min-height: 44px; margin: -10px 0 0 16px; text-decoration: underline; text-underline-offset: 4px; }
