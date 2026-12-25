@@ -2,7 +2,7 @@
 
 A demo clothing store for an invented Bangladeshi label. In Bangla, *paar* is the bank of a river and also the woven border of a sari, and the whole design grows from that border.
 
-**Live:** https://nodipaar.netlify.app
+**Live:** https://shrohan2003.github.io/nodipaar/ (also at https://nodipaar.netlify.app)
 
 ![Home page](docs/home.jpg)
 

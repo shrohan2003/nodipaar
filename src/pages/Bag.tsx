@@ -4,6 +4,7 @@ import { findColour, findProduct } from '../data/products'
 import { bag, maxQty, setQty, totals } from '../lib/bag'
 import { taka } from '../lib/money'
 import { useHydrated } from '../lib/persisted'
+import { asset } from '../lib/asset'
 
 export function Bag() {
   const lines = bag.use()
@@ -39,7 +40,7 @@ export function Bag() {
             return (
               <li key={`${line.slug}-${line.colour}-${line.size}`}>
                 <Link to={`/products/${line.slug}?colour=${line.colour}`} tabIndex={-1} aria-hidden="true">
-                  <img src={`/photos/${colour.photos[0]}-420.avif`} alt="" width={120} height={150} />
+                  <img src={asset(`/photos/${colour.photos[0]}-420.avif`)} alt="" width={120} height={150} />
                 </Link>
                 <div>
                   <h2><Link to={`/products/${line.slug}?colour=${line.colour}`}>{product.name}</Link></h2>

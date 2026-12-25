@@ -7,6 +7,7 @@ import { bag, DELIVERY, totals, type DeliveryZone } from '../lib/bag'
 import { taka } from '../lib/money'
 import { useHydrated } from '../lib/persisted'
 import { validate, type CheckoutForm, type Errors } from '../lib/validate'
+import { asset } from '../lib/asset'
 
 const blank: CheckoutForm = { name: '', phone: '', email: '', address: '', area: '' }
 const fields: [keyof CheckoutForm, string, { type?: string; autoComplete: string; optional?: boolean }][] = [
@@ -95,7 +96,7 @@ export function Checkout() {
               const product = findProduct(l.slug)!
               return (
                 <li key={`${l.slug}-${l.colour}-${l.size}`}>
-                  <img src={`/photos/${findColour(product, l.colour).photos[0]}-420.avif`} alt="" width={56} height={70} />
+                  <img src={asset(`/photos/${findColour(product, l.colour).photos[0]}-420.avif`)} alt="" width={56} height={70} />
                   <span>{product.name}<small>{findColour(product, l.colour).name}{product.sizes.length > 1 && `, ${l.size}`} × {l.qty}</small></span>
                   <b>{taka(product.price * l.qty)}</b>
                 </li>

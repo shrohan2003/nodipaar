@@ -10,6 +10,7 @@ import { addLine, bag, FREE_DELIVERY_FROM } from '../lib/bag'
 import { taka } from '../lib/money'
 import { useHydrated } from '../lib/persisted'
 import { NotFound } from './NotFound'
+import { asset } from '../lib/asset'
 
 function Details({ product }: { product: Product }) {
   const [params, setParams] = useSearchParams()
@@ -57,7 +58,7 @@ function Details({ product }: { product: Product }) {
             <div className="buy__colours">
               {product.colours.map((c) => (
                 <button key={c.id} type="button" aria-label={c.name} aria-pressed={c === colour} onClick={() => pickColour(c.id)}>
-                  <img src={`/photos/${c.photos[0]}-420.avif`} alt="" width={64} height={80} />
+                  <img src={asset(`/photos/${c.photos[0]}-420.avif`)} alt="" width={64} height={80} />
                 </button>
               ))}
             </div>
